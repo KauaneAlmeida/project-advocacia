@@ -1,2 +1,21 @@
-node_modules
+# Ambiente virtual
+venv/
 .env
+node_modules
+
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+*.log
+
+# Configs locais
+*.sqlite3
+.DS_Store
+
+# IDEs
+.vscode/
+.idea/
