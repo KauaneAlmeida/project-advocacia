@@ -21,14 +21,18 @@ A production-ready FastAPI backend for AI chat functionality. This application p
 │   ├── main.py                 # FastAPI application entry point
 │   ├── routes/
 │   │   ├── __init__.py
-│   │   └── chat.py             # Chat endpoint routes
+│   │   ├── chat.py             # Chat endpoint routes
+│   │   └── whatsapp.py         # WhatsApp webhook routes (placeholder)
 │   ├── services/
 │   │   ├── __init__.py
-│   │   └── ai_service.py       # AI integration service
+│   │   ├── ai_service.py       # AI integration service
+│   │   └── whatsapp_service.py # WhatsApp Business API service (placeholder)
 │   └── models/
 │       ├── __init__.py
 │       ├── request.py          # Request Pydantic models
 │       └── response.py         # Response Pydantic models
+├── frontend/
+│   └── index.html              # Simple test frontend for API testing
 ├── requirements.txt            # Python dependencies
 └── README.md                   # Project documentation
 ```
@@ -39,6 +43,9 @@ A production-ready FastAPI backend for AI chat functionality. This application p
 
 - **POST** `/api/v1/chat` - Process chat messages
 - **GET** `/api/v1/chat/status` - Get chat service status
+- **GET** `/api/v1/whatsapp/webhook` - WhatsApp webhook verification (placeholder)
+- **POST** `/api/v1/whatsapp/webhook` - WhatsApp message handler (placeholder)
+- **GET** `/api/v1/whatsapp/status` - WhatsApp service status
 - **GET** `/health` - Health check endpoint
 - **GET** `/` - API information
 
@@ -82,6 +89,7 @@ A production-ready FastAPI backend for AI chat functionality. This application p
 5. **Access the application**:
    - API: http://localhost:8000
    - Interactive docs: http://localhost:8000/docs
+   - Test frontend: Open `frontend/index.html` in your browser
    - Health check: http://localhost:8000/health
 
 ## Usage Examples
@@ -119,6 +127,16 @@ Response:
   "message": "FastAPI backend is running successfully"
 }
 ```
+
+### Test Frontend
+
+A simple HTML test interface is provided in `frontend/index.html`. Open this file in your browser to:
+
+1. Check backend connectivity
+2. Send test messages to the chat API
+3. View AI responses in real-time
+
+The frontend automatically connects to `http://127.0.0.1:8000` and provides a clean interface for testing your API endpoints.
 
 ## Deployment
 
@@ -177,6 +195,27 @@ docker run -p 8000:8000 fastapi-backend
 ## AI Integration
 
 The application is structured to easily integrate with AI services. The current implementation in `app/services/ai_service.py` is a placeholder that echoes messages.
+
+## WhatsApp Integration (Placeholder)
+
+The project includes placeholder structure for WhatsApp Business API integration:
+
+- **Routes**: `app/routes/whatsapp.py` - Webhook endpoints
+- **Service**: `app/services/whatsapp_service.py` - WhatsApp API integration logic
+- **Endpoints**: 
+  - `GET /api/v1/whatsapp/webhook` - Webhook verification
+  - `POST /api/v1/whatsapp/webhook` - Message handler
+  - `GET /api/v1/whatsapp/status` - Service status
+
+### WhatsApp Integration Steps (TODO)
+
+1. Set up WhatsApp Business API account
+2. Configure webhook verify token in environment variables
+3. Configure access token and phone number ID
+4. Implement actual API calls in `whatsapp_service.py`
+5. Test webhook endpoints with WhatsApp
+
+The structure is ready - just need to fill in the actual WhatsApp API implementation.
 
 ### Integration Examples
 

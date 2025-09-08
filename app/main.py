@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 import logging
 from app.routes.chat import router as chat_router
+from app.routes.whatsapp import router as whatsapp_router
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -34,6 +35,7 @@ app.add_middleware(
 
 # Include routers
 app.include_router(chat_router, prefix="/api/v1")
+app.include_router(whatsapp_router, prefix="/api/v1")
 
 # Health check endpoint
 @app.get("/health")
